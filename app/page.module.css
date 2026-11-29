@@ -5,6 +5,7 @@
   --work-rule: #494c50;
   --work-muted: #c1c5c9;
   --work-hover: #96b8ff;
+  --work-image-bg: var(--ink);
 }
 .worksHead {
   display: flex;
