@@ -23,4 +23,9 @@ jobs:
         run: npm install --no-audit --no-fund
 
       - name: Run project checks
-        run: npm run check
+        env:
+          CURRICULUM_CHECK: '1'
+          MICROCMS_SERVICE_DOMAIN: curriculum-ci
+          MICROCMS_API_KEY: ci-placeholder-not-a-real-key
+          NEXT_PUBLIC_SITE_URL: http://localhost:3000
+        run: NODE_OPTIONS="--require=$GITHUB_WORKSPACE/scripts/mock-cms.cjs" npm run check
