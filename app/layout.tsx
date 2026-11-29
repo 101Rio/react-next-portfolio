@@ -7,7 +7,7 @@ import { Experience } from "@/components/Experience";
 import { initializeOpening, Opening } from "@/components/Opening";
 import "./globals.css";
 
-// サンプルは静的生成。CMS接続時は no-store の取得が動的表示を選択します。
+export const dynamic = "force-dynamic";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 

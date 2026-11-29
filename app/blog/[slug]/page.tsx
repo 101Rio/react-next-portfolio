@@ -54,7 +54,8 @@ export default async function DetailPage({ params }: PageProps) {
               alt={`${post.title}のアイキャッチ`}
               width={post.thumbnail.width}
               height={post.thumbnail.height}
-              sizes="(max-width:600px) 90vw, 80vw"
+              sizes="(min-width: 1667px) 1560px, (max-width: 625px) calc(100vw - 40px), 93.6vw"
+              quality={90}
               priority
             />
           </figure>

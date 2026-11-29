@@ -26,7 +26,7 @@ export default async function DetailPage({ params }: PageProps) {
   const { slug } = await params;
   const work = await getWorkBySlug(slug);
   if (!work) notFound();
-  const isPokedex = work.slug === "react-pokemon-zukan";
+  const isPokedex = work.projectKey === "react-pokemon-zukan";
   return (
     <Container className={styles.page}>
       <article>

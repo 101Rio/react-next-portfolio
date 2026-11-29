@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   experimental: { cpus: 2 },
   images: {
     unoptimized: staticExport,
+    qualities: [75, 90],
     remotePatterns: [
       { protocol: "https", hostname: "images.microcms-assets.io" },
     ],

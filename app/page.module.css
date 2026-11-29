@@ -91,9 +91,11 @@
     font-size: 11px;
   }
   .notesIntro > a {
-    font-size: 11px;
-    gap: 14px;
-  }
+  font-size: 11px;
+  gap: 14px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  } 
   .notes {
     padding-bottom: 70px;
   }
