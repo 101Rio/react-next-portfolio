@@ -1,30 +1,5 @@
 .page {
-  padding-block: 65px 100px;
-}
-.header {
-  position: relative;
-  padding-top: 60px;
-}
-.backLink {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  font: 9px var(--font-mono);
-  text-decoration: none;
-  padding: 0 0 10px;
-  transition: color 0.28s;
-}
-.backArrow {
-  transition: transform 0.28s;
-}
-.backLink:is(:hover, :focus-visible) {
-  color: var(--accent);
-}
-.backLink:is(:hover, :focus-visible) .backArrow {
-  transform: translateX(-4px);
+  padding-bottom: 100px;
 }
 .header h1 {
   font-size: clamp(32px, 4.4vw, 66px);
@@ -92,34 +67,36 @@
   margin-top: 25px;
   color: var(--color-muted);
 }
-.next {
+.articleNav {
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--line);
+}
+.articleLink {
   display: grid;
-  grid-template-columns: 150px 1fr 45px;
+  grid-template-columns: 150px minmax(0, 1fr) 45px;
   align-items: center;
   gap: 30px;
   padding: 40px 0;
   border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  text-decoration: none;
-  margin-bottom: 30px;
 }
-.next > span {
+.articleLink > span {
   font: 9px var(--font-mono);
   color: var(--color-muted);
 }
-.next strong {
+.articleLink strong {
+  overflow-wrap: anywhere;
   font-size: 25px;
   font-weight: 400;
 }
-.next svg {
+.articleLink svg {
   width: 28px;
+}
+.articleLink[rel="prev"] svg {
+  transform: scaleX(-1);
 }
 @media (max-width: 600px) {
   .page {
-    padding-block: 40px 70px;
-  }
-  .header {
-    padding-top: 55px;
+    padding-bottom: 70px;
   }
   .header h1 {
     font-size: 30px;
@@ -153,19 +130,19 @@
     font-size: 14px;
     line-height: 2.3;
   }
-  .next {
-    grid-template-columns: 1fr 25px;
+  .articleLink {
+    grid-template-columns: minmax(0, 1fr) 25px;
     gap: 12px;
     padding: 25px 0;
   }
-  .next > span {
+  .articleLink > span {
     grid-column: 1;
   }
-  .next strong {
+  .articleLink strong {
     font-size: 18px;
     grid-column: 1;
   }
-  .next svg {
+  .articleLink svg {
     grid-column: 2;
     grid-row: 1/3;
   }

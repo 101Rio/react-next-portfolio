@@ -1,14 +1,5 @@
 .page {
-  padding-top: 45px;
   padding-bottom: 85px;
-}
-.backLink {
-  display: block;
-  font: 10px var(--font-mono);
-  margin-bottom: 55px;
-}
-.backLink:hover {
-  color: var(--accent);
 }
 .header {
   padding-bottom: 50px;
@@ -72,6 +63,10 @@
 .structure {
   padding-bottom: 65px;
 }
+.accordions {
+  --step-duration: 480ms;
+  --step-ease: cubic-bezier(0.25, 0.75, 0.25, 1);
+}
 .accordions details {
   border-top: 1px solid var(--line);
 }
@@ -99,6 +94,28 @@
 }
 .accordions summary > :last-child {
   margin-inline-start: auto;
+  transition: transform var(--step-duration) var(--step-ease);
+}
+.accordions details::details-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.accordions details[open]::details-content {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.stepBody {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(html[data-motion="on"]) .accordions details::details-content {
+    transition:
+      grid-template-rows var(--step-duration) var(--step-ease),
+      opacity var(--step-duration) var(--step-ease),
+      content-visibility var(--step-duration) allow-discrete;
+  }
 }
 .accordions details p {
   font-size: 13px;
@@ -129,11 +146,7 @@
 }
 @media (max-width: 700px) {
   .page {
-    padding-top: 30px;
     padding-bottom: 55px;
-  }
-  .backLink {
-    margin-bottom: 35px;
   }
   .header h1 {
     font-size: 34px;

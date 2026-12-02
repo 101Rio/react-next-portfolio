@@ -26,6 +26,9 @@
   display: inline-block;
   --delay: calc(var(--wave-lead, 0ms) + var(--letter) * 52ms);
 }
+.wave:not([data-wave="index"]) .glyph {
+  transition-property: none;
+}
 .period {
   color: var(--wave-period, currentColor);
   margin-inline-start: var(--wave-period-gap, 0);
@@ -36,13 +39,29 @@
   margin-inline-start: calc(var(--wave-period-gap, 0px) * 1.1);
 }
 @media (prefers-reduced-motion: no-preference) {
-  :global(html[data-motion="on"]:not([data-opening])) .wave[data-wave="page"] .glyph,
-  :global(html[data-motion="on"]:not([data-opening])) .wave[data-wave="viewport"][data-visible] .glyph {
-    animation: waveIn 1.28s var(--wave-ease) var(--delay) backwards;
+  :global(html[data-motion="on"]) .wave:not([data-wave="index"]) .glyph {
+    opacity: 1;
+    /* Keep the same text rasterization when the last transition finishes. */
+    will-change: transform;
+    transform: translateY(0);
+    filter: none;
+    transition: transform 1.28s var(--wave-ease) var(--delay),
+      opacity 850ms ease-out var(--delay), filter 1s ease-out var(--delay);
   }
   :global(html[data-motion="on"][data-opening]) .wave:not([data-wave="index"]) .glyph,
   :global(html[data-motion="on"]) .wave[data-wave="viewport"]:not([data-visible]) .glyph {
     opacity: 0;
+    transform: translateY(var(--rise));
+    filter: blur(var(--softness));
+    transition: none;
+  }
+  /* A client-side route change mounts the heading after the opening curtain. */
+  @starting-style {
+    :global(html[data-motion="on"]) .wave[data-wave="page"] .glyph {
+      opacity: 0;
+      transform: translateY(var(--rise));
+      filter: blur(var(--softness));
+    }
   }
   :global(html[data-motion="on"]) .wave[data-wave="index"] .glyph {
     opacity: 0;
@@ -56,17 +75,5 @@
     filter: none;
     transition: transform 1.28s var(--wave-ease) var(--delay),
       opacity 850ms ease-out var(--delay), filter 1s ease-out var(--delay);
-  }
-}
-@keyframes waveIn {
-  from {
-    opacity: 0;
-    transform: translateY(var(--rise));
-    filter: blur(var(--softness));
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: none;
   }
 }

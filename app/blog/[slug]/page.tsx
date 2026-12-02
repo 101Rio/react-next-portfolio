@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/Container";
+import { DetailHeader } from "@/components/DetailHeader";
 import { RichTextBody } from "@/components/RichTextBody";
 import { Arrow } from "@/components/Arrow";
 import { formatDate } from "@/lib/format-date";
@@ -27,15 +28,13 @@ export default async function DetailPage({ params }: PageProps) {
   if (!post) notFound();
   const posts = await getPosts();
   const index = posts.findIndex((p) => p.slug === slug);
-  const next = posts.length > 1 ? posts[(index + 1) % posts.length] : null;
+  // getPosts() は公開日の新しい順。「次」は一つ新しく、「前」は一つ古い記事。
+  const previous = index >= 0 ? posts[index + 1] : undefined;
+  const next = index > 0 ? posts[index - 1] : undefined;
   return (
     <Container className={styles.page}>
       <article>
-        <header className={styles.header}>
-          <Link className={styles.backLink} href="/blog">
-            <span className={styles.backArrow} aria-hidden="true">←</span>
-            <span className="navUnderline">ALL NOTES</span>
-          </Link>
+        <DetailHeader backHref="/blog" backLabel="ALL NOTES" className={styles.header}>
           <span className="eyebrow">NOTES / LEARNING NOTE</span>
           <h1>{post.title}</h1>
           <p className={styles.description}>{post.description}</p>
@@ -45,7 +44,7 @@ export default async function DetailPage({ params }: PageProps) {
             </time>
             <span>{post.isSample ? "授業用サンプル" : "BY RIO IMAI"}</span>
           </div>
-        </header>
+        </DetailHeader>
         {post.thumbnail && !post.isSample && (
           <figure className={styles.figure}>
             <Image
@@ -63,7 +62,7 @@ export default async function DetailPage({ params }: PageProps) {
         <div className={styles.articleBody}>
           <aside>
             <span className="eyebrow">
-              NOTE / {String(index + 1).padStart(2, "0")}
+              NOTE{index >= 0 && ` / ${String(index + 1).padStart(2, "0")}`}
             </span>
             <span className={styles.readLabel}>
               制作の流れを、
@@ -76,12 +75,31 @@ export default async function DetailPage({ params }: PageProps) {
           </div>
         </div>
       </article>
-      {next && (
-        <Link className={`${styles.next} insetLink`} href={`/blog/${next.slug}`}>
-          <span>READ NEXT</span>
-          <strong>{next.title}</strong>
-          <Arrow diagonal />
-        </Link>
+      {(previous || next) && (
+        <nav className={styles.articleNav} aria-label="前後の記事">
+          {previous && (
+            <Link
+              className={`${styles.articleLink} insetLink`}
+              href={`/blog/${previous.slug}`}
+              rel="prev"
+            >
+              <span lang="en">READ PREVIOUS</span>
+              <strong>{previous.title}</strong>
+              <Arrow diagonal />
+            </Link>
+          )}
+          {next && (
+            <Link
+              className={`${styles.articleLink} insetLink`}
+              href={`/blog/${next.slug}`}
+              rel="next"
+            >
+              <span lang="en">READ NEXT</span>
+              <strong>{next.title}</strong>
+              <Arrow diagonal />
+            </Link>
+          )}
+        </nav>
       )}
       <Link className="textLink" href="/blog">
         すべての記事へ

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/Container";
+import { DetailHeader } from "@/components/DetailHeader";
 import { RichTextBody } from "@/components/RichTextBody";
 import { ProjectViewer } from "@/components/ProjectViewer";
 import { Arrow } from "@/components/Arrow";
@@ -27,13 +28,13 @@ export default async function DetailPage({ params }: PageProps) {
   const work = await getWorkBySlug(slug);
   if (!work) notFound();
   const isPokedex = work.projectKey === "react-pokemon-zukan";
+  // projectKey が付かない図鑑でも、既存のCMSコンテンツIDと旧URLで解説を表示する。
+  const hasPokedexSteps =
+    isPokedex || work.id === "s0bslonr6t3" || work.slug === "react-pokemon-zukan";
   return (
     <Container className={styles.page}>
       <article>
-        <header className={styles.header}>
-          <Link className={styles.backLink} href="/works">
-            ← ALL WORKS
-          </Link>
+        <DetailHeader backHref="/works" backLabel="ALL WORKS" className={styles.header}>
           <span className="eyebrow">
             {work.isSample
               ? "CLASS SAMPLE / 授業用サンプル"
@@ -61,7 +62,7 @@ export default async function DetailPage({ params }: PageProps) {
               </a>
             )}
           </div>
-        </header>
+        </DetailHeader>
         {isPokedex ? (
           <ProjectViewer priority />
         ) : (
@@ -86,7 +87,7 @@ export default async function DetailPage({ params }: PageProps) {
             <RichTextBody content={work.content} />
           </div>
         </div>
-        {isPokedex && (
+        {hasPokedexSteps && (
           <section className={styles.structure}>
             <div>
               <span className="eyebrow">HOW IT WORKS</span>
@@ -104,7 +105,9 @@ export default async function DetailPage({ params }: PageProps) {
                     <h3>{step.title}</h3>
                     <span className="toggleMark" aria-hidden="true" />
                   </summary>
-                  <p>{step.body}</p>
+                  <div className={styles.stepBody}>
+                    <p>{step.body}</p>
+                  </div>
                 </details>
               ))}
             </div>

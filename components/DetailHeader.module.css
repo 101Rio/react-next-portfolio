@@ -1,0 +1,33 @@
+.header {
+  padding-top: 65px;
+}
+.backRow {
+  display: flex;
+  align-items: flex-start;
+  min-height: 60px;
+}
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font: 9px var(--font-mono);
+  padding: 0 0 10px;
+  transition: color 0.28s;
+}
+.backArrow {
+  transition: transform 0.28s;
+}
+.backLink:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+.backLink:is(:hover, :focus-visible) .backArrow {
+  transform: translateX(-4px);
+}
+@media (max-width: 600px) {
+  .header {
+    padding-top: 40px;
+  }
+  .backRow {
+    min-height: 55px;
+  }
+}
