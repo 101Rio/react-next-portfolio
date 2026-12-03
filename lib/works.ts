@@ -16,7 +16,7 @@ type CMSWork = {
 // CMSのコンテンツIDと既存作品を対応させる
 const projectKeys: Record<string, string> = {
   "s0bslonr6t3": "react-pokemon-zukan",
-  "o4jnmmv5t": "about-me-site",
+  "o4jnjmmv5t": "about-me-site",
 };
 
 function toWork(item: CMSWork): Work {
